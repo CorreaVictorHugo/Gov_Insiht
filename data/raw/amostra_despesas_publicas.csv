@@ -1,0 +1,13 @@
+ano;mes;orgao;categoria;favorecido;uf;valor
+2025;1;Ministerio da Saude;Saude;Fornecedor Alfa;DF;1250000.50
+2025;1;Ministerio da Educacao;Educacao;Fornecedor Beta;SP;875000.00
+2025;2;Ministerio da Saude;Saude;Fornecedor Alfa;DF;1425000.75
+2025;2;Ministerio dos Transportes;Infraestrutura;Fornecedor Gama;MG;2310000.00
+2025;3;Ministerio da Educacao;Educacao;Fornecedor Delta;RJ;650000.25
+2025;3;Ministerio dos Transportes;Infraestrutura;Fornecedor Gama;MG;2980000.10
+2025;4;Ministerio da Saude;Saude;Fornecedor Epsilon;BA;990000.00
+2025;4;Ministerio da Educacao;Educacao;Fornecedor Beta;SP;1100000.00
+2025;5;Ministerio dos Transportes;Infraestrutura;Fornecedor Zeta;PR;4500000.00
+2025;5;Ministerio da Saude;Saude;Fornecedor Alfa;DF;1350000.00
+2025;6;Ministerio da Educacao;Educacao;Fornecedor Delta;RJ;720000.00
+2025;6;Ministerio da Saude;Saude;Fornecedor Epsilon;BA;1015000.80

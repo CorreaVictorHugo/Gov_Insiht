@@ -1,0 +1,14 @@
+streamlit
+pandas
+numpy
+plotly
+requests
+python-dotenv
+sqlalchemy
+chromadb
+langchain
+langchain-community
+ollama
+reportlab
+pypdf
+pytest

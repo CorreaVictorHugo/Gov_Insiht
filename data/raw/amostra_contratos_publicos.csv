@@ -1,0 +1,11 @@
+ano;mes;orgao;fornecedor;cnpj;modalidade;objeto;uf;valor_contrato;situacao
+2026;1;Ministerio da Saude;Saude Digital Ltda;00.111.222/0001-33;Pregao;Servicos de tecnologia para hospitais federais;DF;1850000.00;Vigente
+2026;1;Ministerio da Educacao;Educa Sistemas SA;11.222.333/0001-44;Pregao;Licencas de software educacional;SP;920000.00;Vigente
+2026;1;Ministerio dos Transportes;Infra Obras Brasil Ltda;22.333.444/0001-55;Concorrencia;Manutencao de rodovias federais;MG;6800000.00;Vigente
+2026;1;Ministerio da Saude;Med Supply Comercio;33.444.555/0001-66;Dispensa;Insumos hospitalares emergenciais;RJ;740000.00;Encerrado
+2026;1;Ministerio da Educacao;Educa Sistemas SA;11.222.333/0001-44;Pregao;Suporte tecnico para plataformas digitais;SP;480000.00;Vigente
+2026;1;Ministerio da Defesa;AeroTech Servicos;44.555.666/0001-77;Inexigibilidade;Manutencao especializada de sistemas aeronauticos;DF;3200000.00;Vigente
+2026;1;Ministerio dos Transportes;Infra Obras Brasil Ltda;22.333.444/0001-55;Concorrencia;Recuperacao de pontes e viadutos;MG;4500000.00;Vigente
+2026;1;Ministerio da Fazenda;DataGov Consultoria;55.666.777/0001-88;Pregao;Consultoria em analytics para gestao fiscal;DF;1250000.00;Vigente
+2026;1;Ministerio da Saude;Saude Digital Ltda;00.111.222/0001-33;Pregao;Integracao de sistemas de atendimento;DF;2100000.00;Vigente
+2026;1;Ministerio da Educacao;Livros e Midias Publicas;66.777.888/0001-99;Pregao;Aquisicao de materiais didaticos;BA;560000.00;Vigente
