@@ -1,161 +1,120 @@
 # GovInsight AI
 
-Assistente inteligente de transparencia publica com IA.
+Projeto de portfolio em Engenharia de Dados, Analise de Dados e IA aplicada a transparencia publica. O objetivo foi transformar dados publicos do Portal da Transparencia em uma base analitica estruturada, carregar os dados em SQLite e construir uma aplicacao em Streamlit para analisar despesas, contratos, fornecedores, anomalias, documentos e relatorios executivos.
 
-O GovInsight AI e um projeto de portfolio para transicao para a area de dados. Ele usa dados publicos de execucao de despesas para demonstrar um fluxo completo de dados: ETL, banco SQLite, dashboard, analise exploratoria, deteccao de anomalias, consulta a documentos e geracao de relatorio executivo.
+## Visao geral
 
-## Objetivo
+Este projeto simula um fluxo completo de dados, saindo de arquivos CSV e consultas de API ate uma aplicacao analitica utilizavel. A proposta e mostrar dominio pratico de:
 
-Construir uma aplicacao gratuita, local e utilizavel para transformar dados publicos em informacoes analiticas acessiveis.
-
-O projeto busca responder perguntas como:
-
-- Qual foi o valor total pago no periodo analisado?
-- Quais orgaos concentraram mais despesas?
-- Quais categorias economicas tiveram maior volume?
-- Existem valores fora do padrao?
-- Como consultar conceitos de transparencia, licitacao e contratacao publica?
-
-## Funcionalidades
-
-- carregar dados publicos em um banco SQLite;
-- exibir indicadores e graficos em Streamlit;
-- responder perguntas simples sobre os dados;
-- consultar documentos oficiais com RAG;
-- identificar anomalias basicas;
-- gerar um relatorio PDF.
-
-## Funcionalidades Implementadas
-
-- ETL com Pandas;
-- carga em SQLite;
-- dashboard com KPIs, filtros e graficos;
-- interface organizada por abas e filtros laterais;
-- deteccao inicial de anomalias por IQR;
-- perguntas guiadas sobre os dados;
-- chat simples com interpretacao por regras;
-- RAG inicial com busca em documentos locais;
-- upload de documentos `.txt`, `.md` e `.pdf` para consulta;
-- geracao de relatorio executivo em PDF;
-- testes automatizados com `unittest`;
-- modulo inicial de contratos publicos com analise de fornecedores e modalidades.
-- estrutura inicial para automacao de coleta via API oficial.
-- agente analista deterministico para gerar insights de contratos.
-
-Aviso sobre os dados:
-
-- a base atual em `data/raw/amostra_despesas_publicas.csv` e ficticia e didatica;
-- ela existe para validar o pipeline de ponta a ponta;
-- a proxima etapa de dados sera substituir essa amostra por um arquivo oficial pequeno.
-
-## Dados Utilizados
-
-O projeto possui dois modos de dados:
-
-- base didatica ficticia, usada no inicio do desenvolvimento;
-- base oficial do Portal da Transparencia: execucao de despesas de janeiro de 2026.
-
-Na base oficial, o campo `favorecido` representa a unidade gestora, pois o arquivo de execucao de despesas nao possui fornecedor/favorecido diretamente.
-
-## Stack
-
-- Python
-- Pandas
-- SQLite
-- Streamlit
-- Plotly
-- ReportLab
-- pypdf
-- unittest
-
-## Competencias Demonstradas
-
-- Engenharia de dados com Python;
-- tratamento de CSV oficial;
-- limpeza e padronizacao de dados;
-- modelagem simples para dashboard;
-- consultas e armazenamento em SQLite;
-- criacao de KPIs e visualizacoes;
-- analise exploratoria;
+- coleta automatizada de dados publicos via API;
+- limpeza e padronizacao de dados com Python e pandas;
+- modelagem local em SQLite;
+- validacoes de qualidade e consistencia;
+- criacao de dashboard em Streamlit e Plotly;
+- analise de despesas publicas, contratos e fornecedores;
 - deteccao de anomalias com IQR;
-- busca de contexto em documentos;
-- geracao automatizada de PDF;
-- testes automatizados;
-- documentacao incremental de projeto.
+- consulta a documentos com RAG inicial;
+- geracao de relatorio PDF;
+- agente analista deterministico para gerar insights.
 
-## Estrutura
+## Problema de negocio
 
-```text
-GovInsightAI/
-├── app.py
-├── requirements.txt
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── documents/
-├── database/
-├── etl/
-├── dashboard/
-├── chatbot/
-├── rag/
-├── anomaly_detection/
-├── reports/
-├── docs/
-└── tests/
+Dados de transparencia publica existem em grande volume, mas nem sempre sao faceis de consumir, cruzar e interpretar. Arquivos de despesas, contratos e documentos legais ficam separados, exigindo conhecimento tecnico para baixar, tratar, consultar e transformar essas informacoes em analises uteis.
+
+O GovInsight AI organiza esse fluxo em uma aplicacao local, permitindo identificar concentracao de gastos, fornecedores relevantes, contratos fora do padrao e fontes documentais relacionadas ao tema.
+
+## Arquitetura do projeto
+
+```mermaid
+flowchart LR
+    A["Portal da Transparencia API/CSV"] --> B["Coleta automatizada"]
+    B --> C["Dados brutos em data/raw"]
+    C --> D["ETL Python + pandas"]
+    D --> E["SQLite"]
+    E --> F["Streamlit"]
+    F --> G["Dashboard analitico"]
+    E --> H["Agente analista"]
+    H --> I["Insights em Markdown"]
+    F --> J["Relatorio PDF"]
+    K["Documentos locais"] --> L["RAG inicial"]
+    L --> F
 ```
 
-## Como Executar
+## Stack utilizada
 
-Crie e ative o ambiente virtual:
+- **Python**: scripts de coleta, ETL, analise e automacao.
+- **pandas**: leitura, limpeza, transformacao e agregacao dos dados.
+- **SQLite**: persistencia local das tabelas analiticas.
+- **Streamlit**: interface web e dashboard.
+- **Plotly**: graficos interativos.
+- **Requests**: consumo da API do Portal da Transparencia.
+- **ReportLab**: geracao de relatorio PDF.
+- **pypdf**: extracao simples de texto de PDFs.
+- **unittest**: testes automatizados.
+
+## Modelo de dados
+
+O modelo atual trabalha com duas tabelas principais:
+
+- `despesas`: dados de execucao de despesas, com orgao, categoria, unidade gestora, UF, valores pagos e periodo.
+- `contratos`: dados de contratos publicos, com orgao, fornecedor, CNPJ, modalidade, objeto, UF, valor contratado e situacao.
+
+Tambem existem arquivos auxiliares para documentos, relatorios e insights:
+
+- `data/documents/`: documentos usados na busca RAG inicial.
+- `reports/relatorio_govinsight.pdf`: relatorio executivo gerado.
+- `reports/insights_contratos.md`: insights gerados pelo agente analista.
+
+## Estrutura do repositorio
+
+| Caminho | Descricao |
+| --- | --- |
+| `app.py` | Aplicacao principal em Streamlit. |
+| `automation/` | Scripts de coleta automatizada via API. |
+| `etl/` | Scripts de tratamento e carga de despesas e contratos. |
+| `dashboard/` | Funcoes de leitura, KPIs e fontes do dashboard. |
+| `agents/` | Agente analista de contratos. |
+| `anomaly_detection/` | Deteccao de anomalias com IQR. |
+| `chatbot/` | Perguntas guiadas e chat por regras. |
+| `rag/` | Busca simples em documentos locais. |
+| `reports/` | Gerador de relatorio PDF. |
+| `sql/schema_validacoes.sql` | Consultas SQL de validacao e auditoria. |
+| `data/` | Amostras didaticas e estrutura de dados. |
+| `docs/` | Documentacao de etapas, fontes, diario e publicacao. |
+| `tests/` | Testes automatizados do projeto. |
+
+## Preview
+
+Sugestoes de capturas para adicionar ao repositorio:
+
+- aba **Visao geral**, com KPIs principais;
+- aba **Contratos**, com ranking de fornecedores;
+- aba **Fontes**, mostrando rastreabilidade dos arquivos;
+- arquivo `reports/insights_contratos.md`, gerado pelo agente analista.
+
+## Como executar
+
+1. Clone o repositorio:
+
+```bash
+git clone https://github.com/CorreaVictorHugo/Gov_Insiht.git
+cd Gov_Insiht
+```
+
+2. Crie e ative um ambiente virtual:
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-Instale as dependencias:
+3. Instale as dependencias:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Para rodar com a base didatica:
-
-```bash
-python etl/processar_despesas.py
-streamlit run app.py
-```
-
-Para usar a base oficial de execucao de despesas de janeiro de 2026:
-
-```bash
-python etl/processar_despesas_oficiais.py
-streamlit run app.py
-```
-
-Observacao: na base oficial de execucao de despesas nao ha fornecedor/favorecido. Por isso, o campo `favorecido` do modelo padrao recebe a unidade gestora responsavel pela execucao.
-
-Para carregar a primeira base didatica de contratos:
-
-```bash
-python etl/processar_contratos.py
-```
-
-Para carregar uma base oficial de contratos:
-
-```bash
-python etl/processar_contratos_oficiais.py
-```
-
-Veja o passo a passo em [docs/COMO_BAIXAR_CONTRATOS.md](docs/COMO_BAIXAR_CONTRATOS.md).
-
-Para rodar os testes:
-
-```bash
-python -m unittest discover -s tests
-```
-
-Para preparar automacao com API oficial:
+4. Configure a chave da API:
 
 ```bash
 copy .env.example .env
@@ -163,67 +122,92 @@ copy .env.example .env
 
 Depois, preencha `PORTAL_TRANSPARENCIA_API_KEY` no arquivo `.env`.
 
-Para coletar contratos pela API:
+5. Carregue despesas ou contratos:
 
 ```bash
-python automation/coletar_contratos_api.py
-python etl/processar_contratos_api.py
+python etl/processar_despesas.py
+python etl/processar_contratos.py
 ```
 
-Tambem e possivel informar orgao e periodo:
-
-```bash
-python automation/coletar_contratos_api.py --codigo-orgao 26000 --data-inicial 01/01/2025 --data-final 31/12/2025 --max-paginas 3
-python etl/processar_contratos_api.py
-```
-
-Para atualizar contratos de multiplos orgaos em um unico fluxo:
+Para atualizar contratos oficiais via API:
 
 ```bash
 python automation/atualizar_contratos_api.py --data-inicial 01/01/2025 --data-final 31/12/2025 --max-paginas 2
 ```
 
-Para gerar insights automaticos de contratos:
+6. Execute o agente analista:
 
 ```bash
 python agents/agente_analista_contratos.py
 ```
 
-## Etapas do Projeto
+7. Abra o dashboard:
 
-O projeto foi construido e documentado por etapas:
+```bash
+streamlit run app.py
+```
 
-- Etapa 00 - Preparacao;
-- Etapa 01 - Fonte de dados;
-- Etapa 02 - ETL com Pandas;
-- Etapa 03 - Banco SQLite;
-- Etapa 04 - Dashboard analitico;
-- Etapa 05 - Chat com dados;
-- Etapa 06 - RAG com documentos;
-- Etapa 07 - Relatorios;
-- Etapa 08 - Testes e qualidade;
-- Etapa 09 - Preparacao para portfolio;
-- Etapa 10 - Modulo de contratos publicos;
-- Etapa 11 - Automacao de coleta.
+## Consultas de validacao
 
-Detalhes em [docs/ETAPAS_PROJETO.md](docs/ETAPAS_PROJETO.md).
+O projeto inclui consultas SQL para validar tabelas, volumes, totais e rankings:
 
-## Proximas Melhorias
+[sql/schema_validacoes.sql](sql/schema_validacoes.sql)
 
-- melhorar a interface visual do dashboard;
-- adicionar screenshots ao README;
-- evoluir RAG para embeddings com ChromaDB;
-- integrar modelo local com Ollama;
-- adicionar graficos ao PDF;
-- preparar deploy gratuito;
-- incluir mais meses de dados oficiais.
+Exemplos:
 
-## Roadmap
+```sql
+SELECT COUNT(*) AS total_contratos
+FROM contratos;
 
-O plano de construcao esta em [docs/PLANO_APRENDIZADO.md](docs/PLANO_APRENDIZADO.md).
+SELECT fornecedor, SUM(valor_contrato) AS valor_total
+FROM contratos
+GROUP BY fornecedor
+ORDER BY valor_total DESC;
+```
 
-As etapas documentadas estao em [docs/ETAPAS_PROJETO.md](docs/ETAPAS_PROJETO.md).
+## Testes automatizados
 
-O diario de estudos esta em [docs/DIARIO_APRENDIZADO.md](docs/DIARIO_APRENDIZADO.md).
+Execute:
 
-As fontes de dados estao em [docs/FONTES_DADOS.md](docs/FONTES_DADOS.md).
+```bash
+python -m unittest discover -s tests
+```
+
+Os testes cobrem:
+
+- ETL de despesas e contratos;
+- conversao de valores;
+- KPIs;
+- chat por regras;
+- RAG inicial;
+- automacao de contratos;
+- agente analista;
+- deteccao de anomalias.
+
+## O que este projeto demonstra
+
+- Capacidade de transformar dados publicos em uma aplicacao analitica.
+- Uso de Python para coleta, ETL, automacao e analise.
+- Modelagem local em SQLite para consumo no dashboard.
+- Criacao de indicadores e visualizacoes.
+- Analise pratica de contratos e fornecedores.
+- Rastreabilidade de fontes e arquivos.
+- Uso inicial de RAG para consulta documental.
+- Geração automatizada de relatorio e insights.
+- Organizacao incremental de projeto para portfolio.
+
+## Melhorias futuras
+
+- Adicionar screenshots ao README.
+- Criar deploy gratuito da aplicacao.
+- Evoluir RAG para embeddings com ChromaDB.
+- Integrar modelo local com Ollama.
+- Adicionar agendamento automatico da coleta.
+- Coletar mais orgaos e periodos pela API.
+- Criar camada historica para comparar meses/anos.
+- Adicionar graficos ao PDF executivo.
+
+## Autor
+
+**Victor Hugo Nunes Correa**  
+Projeto desenvolvido para portfolio em Analise de Dados, Engenharia de Dados, Business Intelligence e IA aplicada a dados publicos.
