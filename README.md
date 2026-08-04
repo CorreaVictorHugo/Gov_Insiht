@@ -1,5 +1,11 @@
 # GovInsight AI
 
+![Capa do GovInsight AI](docs/cover.svg)
+
+[![Python](https://img.shields.io/badge/Python-ETL-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Tests](https://img.shields.io/badge/Testes-unittest-2E8B57)](#testes-automatizados)
+
 Projeto de portfolio em Engenharia de Dados, Analise de Dados e IA aplicada a transparencia publica. O objetivo foi transformar dados publicos do Portal da Transparencia em uma base analitica estruturada, carregar os dados em SQLite e construir uma aplicacao em Streamlit para analisar despesas, contratos, fornecedores, anomalias, documentos e relatorios executivos.
 
 ## Visao geral
